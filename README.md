@@ -210,17 +210,3 @@ pytest
 
 ---
 
-## Positioning Note (for Mercor Generalist Expert application)
-
-**What changed:**
-
-- The title and opening section now lead with evaluation and benchmarking rather than the biomedical domain. The retrieval system is described as a vehicle for the evaluation work, not the other way around.
-- A "What This Project Demonstrates" section was added near the top, with each bullet mapped to a transferable skill — evaluation practice, benchmark design, structured reasoning, error analysis, limitation handling. This is the first substantive section a reviewer reads.
-- The findings section was split into positive results, negative results (now explicitly named and given their own subsection), and error analysis. Keeping negative results visible signals evaluation discipline rather than result cherry-picking.
-- The limitations section was made specific and actionable — each limitation has a mechanism and a proposed mitigation — rather than a generic disclaimer list.
-- A "Transferable Skills Demonstrated" table was added before the tech stack, mapping each skill to a concrete location in the project. This makes the evaluation value legible without requiring a reviewer to infer it from the technical sections.
-- The benchmark caveat was promoted to a named callout in both the findings table and the benchmark design section, rather than appearing once as a footnote.
-
-**Why this supports a Mercor Generalist Expert application:**
-
-Generalist Expert roles typically involve reviewing and evaluating AI outputs — assessing quality, identifying failure modes, interpreting results in context, and communicating findings with appropriate confidence. This README now signals exactly those capabilities: careful benchmark design, honest reporting of both positive and negative results, structured qualitative analysis, and a clear-eyed account of what the numbers do and don't mean. The biomedical context is preserved accurately but no longer dominates the framing.
