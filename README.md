@@ -1,3 +1,14 @@
+---
+title: Biomedical Evidence Retrieval
+emoji: 🔬
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+license: mit
+---
+
 # Biomedical Evidence Retrieval Benchmark
 
 [![CI](https://github.com/gabrielepecchi/biomedical-evidence-retrieval/actions/workflows/ci.yml/badge.svg)](https://github.com/gabrielepecchi/biomedical-evidence-retrieval/actions/workflows/ci.yml)
@@ -205,8 +216,3 @@ pytest
 - **Benchmark expansion**: add queries beyond Parkinson's disease and source independent relevance judgments to validate retrieval across a broader clinical domain
 - **LLM-based summaries**: replace template summaries with a lightweight LLM call for more readable, context-aware trial descriptions
 - **Cloud deployment**: containerise with Docker and deploy the FastAPI backend and Streamlit frontend to a public URL
-
----
-
----
-
