@@ -1,14 +1,3 @@
----
-title: Biomedical Evidence Retrieval
-emoji: 🔬
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
-license: mit
----
-
 # Biomedical Evidence Retrieval Benchmark
 
 [![CI](https://github.com/gabrielepecchi/biomedical-evidence-retrieval/actions/workflows/ci.yml/badge.svg)](https://github.com/gabrielepecchi/biomedical-evidence-retrieval/actions/workflows/ci.yml)
