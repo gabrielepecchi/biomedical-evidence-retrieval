@@ -1,6 +1,9 @@
 # Biomedical Evidence Retrieval Benchmark
 
 [![CI](https://github.com/gabrielepecchi/biomedical-evidence-retrieval/actions/workflows/ci.yml/badge.svg)](https://github.com/gabrielepecchi/biomedical-evidence-retrieval/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/🤗%20HF%20Space-Live%20Demo-blue)](https://gabrielepecchi-biomedical-evidence-retrieval.hf.space/)
+
+**[→ Try the live demo](https://gabrielepecchi-biomedical-evidence-retrieval.hf.space/)**
 
 ---
 
