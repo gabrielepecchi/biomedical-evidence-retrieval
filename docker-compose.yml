@@ -1,0 +1,25 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-trials}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-trials}
+      POSTGRES_DB: ${POSTGRES_DB:-trials}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Creates the throwaway database the schema tests destroy and rebuild.
+      - ./scripts/init_test_db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-trials} -d ${POSTGRES_DB:-trials}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+# The application and ingestion services arrive in phases 2 and 6. Until
+# then this file exists so that `docker compose up db` plus
+# `alembic upgrade head` is the whole setup path.
+
+volumes:
+  pgdata:
