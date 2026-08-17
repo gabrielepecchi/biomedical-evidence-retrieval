@@ -132,15 +132,32 @@ from the order the judgments appear in, and labels attached as
 `label_source = 'imported_v1'`.
 
 Kept as a separate commit from the DDL so that a mistake in the rank
-reconstruction can be redone without touching the schema.
+reconstruction can be redone without touching the schema. The script is
+idempotent: it replaces the `origin = 'import'` population and leaves labels
+collected through the API alone.
 
-The reconstruction is lossy in one specific way, and it is worth stating
-plainly: the recorded ranks are the order the judgments were *written down*,
-which is not guaranteed to be the order they were *shown in*. The imported
-searches therefore carry no component ranks or scores. They are good enough to
-recompute metrics against a labelled pool; they are not a record of a real
-ranking, and `label_source` keeps them separable from anything collected
-afterwards.
+**Sequencing note.** The import is written in phase 1b but cannot *run* until
+phase 2 has loaded the corpus: `search_results` references `trials`, so a
+judged trial has to exist first. Run against an empty or partial corpus it
+refuses and names the missing trials, rather than importing a silently
+smaller pool — recall denominators computed from a truncated pool would be
+wrong with nothing to reveal it. `--skip-missing` overrides that knowingly
+and reports what it dropped.
+
+The reconstruction is lossy in two specific ways, both worth stating plainly.
+
+The recorded ranks are the order the judgments were *written down*, which is
+not guaranteed to be the order they were *shown in*. And only positively
+judged trials were ever written down — the unjudged remainder of each top-10
+is gone, so an imported result list is shorter than the list the reviewer
+actually saw. The imported searches therefore carry no component ranks and no
+scores at all.
+
+They are good enough to recompute metrics against a labelled pool; they are
+not a record of a real ranking. `label_source = 'imported_v1'` keeps them
+separable from anything collected afterwards, and every imported search
+records the SHA-256 of the file it was built from, so a later reader can tell
+whether the labels still correspond to the file in the repo.
 
 ## Phase 2 — Ingestion
 
